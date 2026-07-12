@@ -5,13 +5,13 @@ var QuizData = [
         question: "HTML STAND FOR",
         options: ["HYPER TEXT MARKUP LANGUGAE", "H2", "H3", "H4"],
         type: "radio",
-        correctOptions: "H2",
+        correctOptions: "HYPER TEXT MARKUP LANGUGAE",
     },
     {
         question: "headig tag",
         options: ["b", "H2", "H3", "p"],
         type: "checkbox",
-        correctOptions:"H2",
+        correctOptions:["H2","H3"],
 
     },
     {
@@ -99,6 +99,9 @@ function ShowNext() {
 
     for(var i=0;i<liItems.length;i++){
 
+
+        if(QuizData[index].type=="radio"){
+
         if(liItems[i].childNodes[0].checked == true)
         {
 
@@ -106,12 +109,35 @@ function ShowNext() {
             if(QuizData[index].correctOptions==liItems[i].childNodes[0].value)
             {
                 score += 1;
-               
-                
+                   
             }
             break;
         }
+        
     }
+    else if(QuizData[index].type=="checkbox"){
+
+
+        if(liItems[i].childNodes[0].checked == true)
+        {
+            var givenScore=1/QuizData[index].correctOptions.length
+            
+            if(liItems[i].childNodes[0].checked==true){
+
+                check=true
+                var checkAnswar=QuizData[index].correctOptions.indexOf(liItems[i].childNodes[0].value)
+
+                if(checkAnswar!=-1){
+
+                    score += givenScore
+                }
+            }
+        }
+
+    }
+
+    }
+
 
     if(check==true){
 
@@ -135,6 +161,8 @@ function submit(){
 
     for(var i=0;i<liItems.length;i++){
 
+               if(QuizData[index].type=="radio"){
+
         if(liItems[i].childNodes[0].checked == true)
         {
 
@@ -142,10 +170,33 @@ function submit(){
             if(QuizData[index].correctOptions==liItems[i].childNodes[0].value)
             {
                 score += 1;
-               
+                   
             }
             break;
         }
+        
+    }
+    else if(QuizData[index].type=="checkbox"){
+
+
+        if(liItems[i].childNodes[0].checked == true)
+        {
+            var givenScore=1/QuizData[index].correctOptions.length
+            
+            if(liItems[i].childNodes[0].checked==true){
+
+                check=true
+                var checkAnswar=QuizData[index].correctOptions.indexOf(liItems[i].childNodes[0].value)
+
+                if(checkAnswar!=-1){
+
+                    score += givenScore
+                }
+            }
+        }
+
+    }
+
     }
 
     if(check==true){
